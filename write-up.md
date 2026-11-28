@@ -1,15 +1,5 @@
 # WebGoat SQL Injection I – Lab Write-up
 
-**Student:** [Your name]  
-**Course:** Web Application Security  
-**Lab:** WebGoat – SQL Injection I and “Without Password” challenge  
-**Testing environment:** WebGoat training lab (`https://lab.0x11.space`)  
-**Tools:** Web browser and Burp Suite (used for Labs 6–10)
-
-> **Lab status:** I completed all 10 exercises successfully. There were no failed labs. The “unsuccessful attempts” sections below describe payloads or SQL statements that did not work as intended during testing; they do not mean that an exercise was failed. Keep these examples only if they match what you actually tried.
-
----
-
 ## 1. Introduction
 
 SQL Injection is a web application vulnerability. It happens when an application puts user input directly into an SQL query without handling that input safely. An attacker may change the meaning of the query and make the database perform actions that the application did not intend.
@@ -89,8 +79,8 @@ Use prepared statements or parameterized queries so that input is treated as dat
 
 I completed this exercise directly in the WebGoat lesson interface and did not use Burp Suite. Use screenshots from the WebGoat page to show the input or SQL statement and the successful result. Do not label these as Burp Suite request/response evidence.
 
-- `images/lab01-webgoat.png`
-- Existing exercise screenshot, if useful: `images/lab1.png`
+![Lab 1 - SELECT](./images/Lab1.png)
+
 
 ---
 
@@ -131,12 +121,13 @@ Use parameterized queries and validate the input on the server. Restrict databas
 
 ### Evidence – Burp Suite request and response
 
-I used Burp Suite for this exercise. Add the request showing the relevant input and the response showing the update result. Highlight the changed parameter and the result.
+I used Burp Suite for this exercise for the first way. Add the request showing the relevant input and the response showing the update result. Highlight the changed parameter and the result.
 
-- `images/lab02-request.png`
-- `images/lab02-response.png`
-- Existing exercise screenshot, if useful: `images/lab2.png`
+![Lab 2 - UPDATE](./images/Lab3.1.png)
 
+- second, by entering the SQL query directly into the WebGoat lesson interface. Both methods helped me understand how the SQL statement works and verify the result.
+
+![Lab 2 - UPDATE](./images/Lab3.png)
 ---
 
 ## Lab 3: Changing Table Structure with `ALTER TABLE` (Step 4)
@@ -173,11 +164,14 @@ Apply the principle of least privilege. The normal web application database acco
 
 ### Evidence – Burp Suite request and response
 
-I used Burp Suite for this exercise. Add the request containing the relevant SQL input and the response confirming the table change or showing the result. Highlight the command and the server result.
+I completed this exercise using two methods. First, I entered and executed the SQL ALTER TABLE command directly in the WebGoat lesson interface. 
 
-- `images/lab03-request.png`
-- `images/lab03-response.png`
-- Existing exercise screenshot, if useful: `images/lab3.png`
+![Lab 1 - SELECT](./images/Lab4.png)
+
+Second, I used Burp Suite to intercept and inspect the HTTP request containing the SQL input and the server response. Both methods helped me understand how the command works and verify the table change.
+
+![Lab 1 - SELECT](./images/Lab4.1.png)
+![Lab 1 - SELECT](./images/Lab4.2.png)
 
 ---
 
@@ -216,11 +210,10 @@ Follow the least-privilege principle and do not give the application's database 
 
 ### Evidence – Burp Suite request and response
 
-I used Burp Suite for this exercise. Add the request showing the relevant input and the response showing whether the permission change was accepted. Highlight the object name, target account, and result.
+I completed this exercise directly in the WebGoat lesson interface by entering and executing the SQL GRANT statement. The screenshot shows the permission command and the result confirming whether the permission change was accepted.
 
-- `images/lab04-request.png`
-- `images/lab04-response.png`
-- Existing exercise screenshot, if useful: `images/lab4.png`
+![Lab 1 - SELECT](./images/Lab5.png)
+
 
 ---
 
@@ -266,11 +259,15 @@ Use prepared statements or parameterized queries. Do not concatenate user-provid
 
 ### Evidence – Burp Suite request and response
 
-I used Burp Suite for this exercise. Add the request showing the text parameter and the response showing the returned records. Highlight the injected text in the request and the unexpected result in the response.
+I completed this exercise using two methods. First, I entered the SQL injection input directly into the WebGoat lesson interface and observed the returned records.
 
-- `images/lab05-request.png`
-- `images/lab05-response.png`
-- Existing exercise screenshot, if useful: `images/lab5.png`
+![Lab 1 - SELECT](./images/Lab9.png)
+
+Second, I used Burp Suite to intercept and inspect the HTTP request containing the injected text parameter and the server response. Both methods helped me understand how the SQL injection works.
+
+![Lab 1 - SELECT](./images/Lab9.1.png)
+after than we change the query like the picture :
+![Lab 1 - SELECT](./images/Lab9.2.png)
 
 ---
 
@@ -326,9 +323,9 @@ Use parameterized queries and validate numeric values on the server. If a field 
 
 I used Burp Suite for this exercise. Include the actual captured request with the modified `userid` parameter and its matching response. Highlight `userid=1 OR 1=1` and the returned result.
 
-- `images/lab06-request.png`
-- `images/lab06-response.png`
-- Existing exercise screenshots, if useful: `images/lab6.png`
+![Lab 1 - SELECT](./images/Lab10.png)
+![Lab 1 - SELECT](./images/Lab10.2.png)
+![Lab 1 - SELECT](./images/Lab10.3.png)
 
 ---
 
@@ -384,9 +381,8 @@ Use parameterized queries for every input field and perform authentication check
 
 Add the request showing both relevant input fields and the response showing the exposed employee information. Highlight both parameters and the sensitive information in the response. Hide unrelated personal information if it is not needed for the assignment.
 
-- `images/lab07-request.png`
-- `images/lab07-response.png`
-- Existing exercise screenshot, if useful: `images/lab7.png`
+![Lab 1 - SELECT](./images/Lab11.1.png)
+![Lab 1 - SELECT](./images/Lab11.2.png)
 
 ---
 
@@ -434,9 +430,9 @@ Use prepared statements and give the application database account only the permi
 
 Add the request showing the modified TAN parameter and the response or lesson result that demonstrates the change. Highlight the semicolon, injected `UPDATE`, comment marker, and the result.
 
-- `images/lab08-request.png`
-- `images/lab08-response.png`
-- Existing exercise screenshot, if useful: `images/lab8.png`
+![Lab 1 - SELECT](./images/Lab12.1.png)
+![Lab 1 - SELECT](./images/Lab12.2.png)
+![Lab 1 - SELECT](./images/Lab12.3.png)
 
 ---
 
@@ -478,10 +474,8 @@ Use parameterized queries and do not give the normal application database accoun
 
 Add the request containing the injected statement and the response or lesson result showing the effect. Highlight `DROP TABLE access_log` and the relevant response.
 
-- `images/lab09-request.png`
-- `images/lab09-response.png`
-- Existing exercise screenshot, if useful: `images/lab9.png`
-
+![Lab 1 - SELECT](./images/Lab13.1.png)
+![Lab 1 - SELECT](./images/Lab13.2.png)
 ---
 
 # Part 2: Challenge – Without Password
@@ -539,9 +533,9 @@ Use parameterized queries for username and password fields. Store passwords usin
 
 Add the captured login request and the corresponding response that demonstrates the successful challenge. Highlight the username payload in the request and the successful login result in the response.
 
-- `images/lab10-request.png`
-- `images/lab10-response.png`
-- Existing exercise screenshot, if useful: `images/lab10.png`
+![Lab 1 - SELECT](./images/Lab14.1.png)
+![Lab 1 - SELECT](./images/Lab14.2.png)
+![Lab 1 - SELECT](./images/Lab14.3.png)
 
 ---
 
@@ -597,55 +591,5 @@ I completed Labs 1–5 directly in WebGoat without Burp Suite, and used Burp Sui
 
 ---
 
-# Submission checklist
 
-Before submitting this report:
 
-- [ ] Replace `[Your name]` with your name.
-- [ ] For Labs 1–5, add screenshots from the WebGoat lesson interface showing the input and successful result.
-- [ ] For Labs 6–10, add the actual Burp Suite request and response screenshots.
-- [ ] Highlight the important payload or parameter in each screenshot.
-- [ ] Make sure every image path in this Markdown file matches the actual filename and folder.
-- [ ] Remove any unsuccessful-attempt example that you did not personally try.
-- [ ] Push `write-up.md` and the `images/` folder to your GitHub repository.
-
-## Suggested GitHub folder structure
-
-```text
-SQL-Injection-WebGoat/
-├── write-up.md
-└── images/
-    ├── lab01-request.png
-    ├── lab01-response.png
-    ├── lab02-request.png
-    ├── lab02-response.png
-    ├── lab03-request.png
-    ├── lab03-response.png
-    ├── lab04-request.png
-    ├── lab04-response.png
-    ├── lab05-request.png
-    ├── lab05-response.png
-    ├── lab06-request.png
-    ├── lab06-response.png
-    ├── lab07-request.png
-    ├── lab07-response.png
-    ├── lab08-request.png
-    ├── lab08-response.png
-    ├── lab09-request.png
-    ├── lab09-response.png
-    ├── lab10-request.png
-    └── lab10-response.png
-```
-
-## Git commands
-
-Run these commands in the project folder. Replace `YOUR_GITHUB_REPOSITORY_URL` with your own GitHub repository URL.
-
-```bash
-git init
-git add write-up.md images/
-git commit -m "Add WebGoat SQL Injection write-up"
-git branch -M main
-git remote add origin YOUR_GITHUB_REPOSITORY_URL
-git push -u origin main
-```
